@@ -1,0 +1,76 @@
+---
+title: "SQLite database schema: economy wallets and global bank"
+description: "Understand how Villager Bot stores economy data. Uses a local SQLite database with two tables: per-server wallets and a global bank."
+---
+
+Villager Bot uses [aiosqlite](https://pypi.org/project/aiosqlite/) to maintain a local SQLite file called `bot_data.db`. The file is created automatically the first time the bot starts — no manual setup is required.
+
+## economy table
+
+Stores each user's wallet balance and job title on a per-server basis.
+
+| Column | Type | Description |
+|---|---|---|
+| `user_id` | `INTEGER` | Discord user ID. Part of the composite primary key. |
+| `guild_id` | `INTEGER` | Discord server (guild) ID. Part of the composite primary key. |
+| `balance` | `INTEGER` | Coin wallet balance for this user in this server. |
+| `job` | `TEXT DEFAULT NULL` | The user's current job title. `NULL` if the user is unemployed. |
+
+The primary key is `(user_id, guild_id)`, so each user has a separate wallet in every server they share with the bot.
+
+## global_bank table
+
+Stores each user's bank balance as a single global value shared across all servers.
+
+| Column | Type | Description |
+|---|---|---|
+| `user_id` | `INTEGER PRIMARY KEY` | Discord user ID. Unique per user across all servers. |
+| `bank_balance` | `INTEGER NOT NULL DEFAULT 0` | The user's global bank balance. |
+
+<Note>
+  The wallet balance is per-server — a user has a separate wallet in every server. The bank balance is global — the same balance is visible in every server.
+</Note>
+
+<Note>
+  The database file `bot_data.db` is created in the working directory from which the bot is launched.
+</Note>
+
+## CREATE TABLE statements
+
+The following statements are executed verbatim by `init_db()` at startup:
+
+```sql
+CREATE TABLE IF NOT EXISTS economy (
+    user_id INTEGER,
+    guild_id INTEGER,
+    balance INTEGER,
+    job TEXT DEFAULT NULL,
+    PRIMARY KEY (user_id, guild_id)
+    )
+```
+
+```sql
+CREATE TABLE IF NOT EXISTS global_bank (
+    user_id INTEGER PRIMARY KEY,
+    bank_balance INTEGER NOT NULL DEFAULT 0
+    )
+```
+
+<Accordion title="Can I inspect the database manually?">
+  Yes. Because `bot_data.db` is a standard SQLite file, you can open it with any SQLite-compatible tool while the bot is not running.
+
+  Using the `sqlite3` CLI:
+
+  ```bash
+  sqlite3 bot_data.db
+  ```
+
+  From the prompt you can run standard SQL queries, for example:
+
+  ```sql
+  SELECT * FROM economy;
+  SELECT * FROM global_bank;
+  ```
+
+  Alternatively, use a graphical SQLite browser such as [DB Browser for SQLite](https://sqlitebrowser.org/) to inspect and edit the data with a GUI.
+</Accordion>

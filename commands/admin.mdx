@@ -1,0 +1,73 @@
+---
+title: "Admin Commands: coin management and bot speak reference"
+description: "Reference for Villager Bot's staff-only commands. Add or remove coins from user wallets and make the bot send messages in any channel."
+---
+
+These commands require the **Kick Members** Discord permission or bot owner status. Ordinary server members cannot use them — unauthorized attempts return an ephemeral error message and take no action.
+
+<Warning>
+  Misuse of these commands can disrupt the server economy. Adding or removing large amounts of coins changes user balances permanently and cannot be undone through the bot.
+</Warning>
+
+---
+
+## /addcoins
+
+Add coins directly to a server member's wallet.
+
+<ParamField path="user" type="Member" required>
+  The server member whose wallet should receive coins.
+</ParamField>
+
+<ParamField path="amount" type="integer" required>
+  The number of coins to add. Must be a positive integer (1 or more).
+</ParamField>
+
+**Permission check:** the command verifies `interaction.user.guild_permissions.kick_members` or `bot.is_owner(interaction.user)` before proceeding. If neither condition is met, the bot replies ephemerally and stops.
+
+If the target user has no existing economy record in the current server, the bot creates one with a starting balance of `10 + amount` — they receive a 10-coin default wallet on top of the amount you specified. If the user already exists in the database, the amount is added directly to their current balance.
+
+The response embed confirms the transaction and shows the user's new wallet total.
+
+---
+
+## /removecoins
+
+Remove coins from a server member's wallet.
+
+<ParamField path="user" type="Member" required>
+  The server member whose wallet should be reduced.
+</ParamField>
+
+<ParamField path="amount" type="integer" required>
+  The number of coins to remove. Must be a positive integer (1 or more).
+</ParamField>
+
+**Permission check:** identical to `/addcoins` — requires **Kick Members** or bot ownership.
+
+The resulting balance is computed as `max(1, current_balance - amount)`, which means the wallet is floored at **1 coin**. You cannot reduce a wallet to zero or below using this command.
+
+If the target user has no existing economy record, the bot creates one with the default starting wallet of 10 coins and responds with a message telling you to run the command again. The deduction is not applied on that first call.
+
+---
+
+## /speak
+
+Make the bot send a message to a channel.
+
+<ParamField path="message" type="string" required>
+  The text the bot will send. Any string is accepted.
+</ParamField>
+
+<ParamField path="channel" type="TextChannel">
+  The channel to send the message in. Optional — omit to send in the current channel.
+</ParamField>
+
+**Permission check:** identical to the coin commands — requires **Kick Members** or bot ownership.
+
+Behavior depends on whether `channel` is provided:
+
+- **With a channel:** the bot defers the interaction ephemerally, sends the message to the specified channel, then follows up with a private confirmation: `✅ Sent message (your message) in #channel-name`.
+- **Without a channel:** the bot sends an ephemeral confirmation in the current channel (`✅ Sent message (your message)`), then immediately posts the message into that same channel.
+
+In both cases the sent message appears as a normal, non-ephemeral post visible to all members in the target channel.

@@ -1,97 +1,50 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Villager Bot: Discord's friendly multipurpose companion"
+description: "Villager Bot brings economy, fun, and moderation to your Discord server. Earn coins, gamble, pick jobs, and run social commands — all with slash commands."
 ---
 
-## Setting up
+Villager Bot is a multipurpose Discord bot built with `discord.py`. It gives your server a full coin-based economy, a suite of fun social commands, and handy utility and admin tools — all accessible through Discord's native slash command interface.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Get Started" icon="rocket" href="/introduction">
+    Learn what Villager Bot can do and how to invite it to your server.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Setup Guide" icon="gear" href="/setup">
+    Step-by-step instructions to get the bot running in your server.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Economy Commands" icon="coins" href="/commands/economy">
+    Wallets, banking, jobs, dice-roll gambling, and more.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Fun Commands" icon="face-laugh" href="/commands/fun">
+    8ball, coinflip, fight, slap, RNG, and other social commands.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What Villager Bot does
 
-Everything you need to create world-class documentation.
+Villager Bot is organized into three command categories:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={3}>
+  <Card title="Economy" icon="coins" href="/commands/economy">
+    Per-server coin wallets with a global bank, jobs with cooldowns, and dice-roll betting.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Fun" icon="gamepad" href="/commands/fun">
+    Social and entertainment commands for your community — 8ball, fight, slap, coinflip, and more.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Utility & Admin" icon="shield" href="/commands/utility">
+    Server info, ping check, moderation tools, and staff-only coin management.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Key features
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+- **Coin economy** — Each user has a per-server wallet and a global bank balance. Wallets never drop below 1 coin.
+- **Jobs & work** — Pick a job and earn 5 coins every 5 minutes with `/work`.
+- **Gambling** — Bet coins on a dice roll with a weighted ~33% win chance using `/diceroll`.
+- **Fun commands** — Entertain your community with `/8ball`, `/fight`, `/slap`, `/coinflip`, `/rng`, and more.
+- **Admin tools** — Staff members can add or remove coins, and make the bot speak in any channel.
+- **DM logging** — Messages sent to the bot are logged and automatically cleared every ~6 months.
+
+<Note>
+  Run `/help` in any Discord server where Villager Bot is active to see the full command list directly in Discord.
+</Note>

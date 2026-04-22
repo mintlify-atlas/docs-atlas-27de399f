@@ -1,0 +1,113 @@
+---
+title: "Self-host Villager Bot: setup and configuration guide"
+description: "Learn how to run Villager Bot on your own machine or server. Covers prerequisites, environment setup, and launching the bot with Python."
+---
+
+Villager Bot is open source and can be self-hosted if you want to run your own instance. This guide walks through cloning the repository, setting up a Discord application, and running the bot.
+
+<Warning>
+  Self-hosting requires Python 3.10+ and basic familiarity with running Python scripts from a terminal. If you just want to use the bot, ask the bot owner for an invite link instead.
+</Warning>
+
+## Prerequisites
+
+- Python 3.10 or later
+- A Discord account with access to the [Discord Developer Portal](https://discord.com/developers/applications)
+- `pip` for installing Python packages
+
+## Steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Download the source code from GitHub:
+
+    ```bash
+    git clone https://github.com/frit-bit/villager_bot.git
+    cd villager_bot
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install the required Python packages:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+    The bot depends on:
+    - `discord.py>=2.3.2` — Discord API wrapper
+    - `aiosqlite>=0.17.0` — Async SQLite database access
+    - `python-dotenv` — Environment variable loading
+  </Step>
+
+  <Step title="Create a Discord application">
+    1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
+    2. Give it a name (e.g., "Villager Bot") and click **Create**.
+    3. Navigate to the **Bot** section and click **Add Bot**.
+    4. Under **Token**, click **Reset Token** and copy the token.
+    5. Enable **Message Content Intent** under **Privileged Gateway Intents**.
+  </Step>
+
+  <Step title="Configure environment variables">
+    Create a `.env` file in the project root:
+
+    ```bash .env
+    DISCORD_BOT_TOKEN=your_bot_token_here
+    ```
+
+    Replace `your_bot_token_here` with the token you copied from the Developer Portal.
+
+    <Warning>
+      Never share your bot token publicly. Treat it like a password.
+    </Warning>
+  </Step>
+
+  <Step title="Invite the bot to your server">
+    In the Developer Portal, go to **OAuth2 → URL Generator**. Select the `bot` and `applications.commands` scopes, then choose the permissions your bot needs (at minimum: Send Messages, Embed Links, Read Message History). Copy the generated URL and open it in your browser to add the bot to your server.
+  </Step>
+
+  <Step title="Run the bot">
+    Start the bot with:
+
+    ```bash
+    python main.py
+    ```
+
+    On startup you should see output like:
+
+    ```
+    Starting setup_hook...
+    Initializing Database...
+    Database Initialized Successfully.
+    🔄 Syncing commands...
+    ✅ Successfully synced N command(s)
+    Setup Complete!
+    ✅ YourBot#1234 is ready and online!
+    ```
+  </Step>
+</Steps>
+
+## What happens on startup
+
+When the bot starts, it:
+
+1. Loads the `DISCORD_BOT_TOKEN` from the `.env` file.
+2. Creates the SQLite database (`bot_data.db`) if it does not exist, with `economy` and `global_bank` tables.
+3. Syncs all slash commands with Discord's API.
+4. Starts a background task that clears message logs approximately every 6 months (every 4,380 hours).
+
+## Keeping the bot running
+
+To keep the bot online continuously, you can run it as a background process or use a process manager:
+
+```bash
+# Simple background process (Linux/macOS)
+nohup python main.py &
+
+# Or with screen
+screen -S villager_bot
+python main.py
+# Detach with Ctrl+A, D
+```
+
+For production use, consider a process manager like `systemd` or `supervisor` to automatically restart the bot if it crashes.

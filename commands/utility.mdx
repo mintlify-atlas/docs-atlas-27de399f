@@ -1,0 +1,57 @@
+---
+title: "Utility Commands: ping, help, and server info reference"
+description: "Reference for Villager Bot's utility commands. Check bot latency, view the full command list, and get a quick overview of your Discord server."
+---
+
+These are general-purpose commands available to all server members. No permissions are required, and they work in any channel the bot can access.
+
+---
+
+## /help
+
+Display an embed listing every slash command available in the server, organized by category. Takes no parameters.
+
+The response is a Discord embed with four fields:
+
+| Field    | Contents                                                                                                |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Economy  | `/balance`, `/deposit`, `/work`, `/diceroll`, `/addcoins`, `/removecoins`                               |
+| Fun      | `/hello`, `/coinflip`, `/8ball`, `/rng`, `/choice`, `/fight`, `/slap`                                   |
+| Utility  | `/ping`, `/serverinfo`, `/speak`                                                                        |
+| Notes    | Coins are stored per server, but bank balance is global. Some commands are restricted to staff or the bot owner. |
+
+The embed thumbnail is the server icon if one is set, or the bot's own avatar if not.
+
+<Note>
+  The Notes field calls out that wallet coins are scoped to each individual server, while bank balance is shared globally across all servers the bot is in. Staff-restricted commands are listed in Economy and Utility but will reject unauthorized users.
+</Note>
+
+---
+
+## /ping
+
+Check the bot's current network latency. Takes no parameters.
+
+The bot responds with a plain message using this exact format:
+
+```
+🏓  **Latency:** X ms  🏓
+```
+
+The `**Latency:**` portion is rendered as bold text in Discord. The value `X` is computed from `round(bot.latency * 1000)`, where `bot.latency` is Discord's WebSocket heartbeat latency in seconds.
+
+---
+
+## /serverinfo
+
+Show an embed with details about the current Discord server. Takes no parameters.
+
+The response embed is titled `Info about <server name>:` and contains the following fields:
+
+| Field        | Value                                                                 |
+| ------------ | --------------------------------------------------------------------- |
+| Server Owner | A mention of the server owner (e.g. `@Username`)                     |
+| Member Count | The total number of members in the server                            |
+| Created At   | The server's creation date, formatted as `Month DD, YYYY` (e.g. `January 03, 2022`) |
+
+The embed thumbnail is set to the server icon URL if one exists.

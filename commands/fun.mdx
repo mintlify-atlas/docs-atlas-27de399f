@@ -1,0 +1,114 @@
+---
+title: "Fun Commands: 8ball, coinflip, fight, slap, and more"
+description: "Reference for Villager Bot's fun and social commands. Flip coins, ask the 8ball, fight friends, roll dice, and let the bot pick for you."
+---
+
+These commands are purely social and entertainment features. None of them interact with the economy system — they award no coins, consume no balance, and have no cooldowns. Use them to mess around, settle debates, or just say hello to the villager.
+
+---
+
+## /hello
+
+Greet the villager. The bot responds with `Hrmmm! Hello @you!`, mentioning you by name. Takes no parameters.
+
+---
+
+## /coinflip
+
+Flip a coin. The bot randomly picks from `['heads', 'tails']` and tells you which side it landed on. Takes no parameters.
+
+---
+
+## /rng
+
+Generate a random number within a range you define.
+
+<ParamField path="start" type="integer" required>
+  The first number in the range (inclusive).
+</ParamField>
+
+<ParamField path="end" type="integer" required>
+  The upper bound of the range (exclusive).
+</ParamField>
+
+<Note>
+  The range is exclusive at the upper end. The bot uses Python's `range(start, end)` internally, so `/rng 1 10` can return any number from 1 through 9 but never 10.
+</Note>
+
+---
+
+## /choice
+
+Let the bot pick one option from a list you provide. Provide at least two choices; up to five are accepted. Only non-empty values are included in the selection pool.
+
+<ParamField path="choice1" type="string" required>
+  The first option.
+</ParamField>
+
+<ParamField path="choice2" type="string" required>
+  The second option.
+</ParamField>
+
+<ParamField path="choice3" type="string">
+  An optional third option.
+</ParamField>
+
+<ParamField path="choice4" type="string">
+  An optional fourth option.
+</ParamField>
+
+<ParamField path="choice5" type="string">
+  An optional fifth option.
+</ParamField>
+
+---
+
+## /fight
+
+Fight someone using any custom move you describe. The bot mentions the target user and announces your attack.
+
+<ParamField path="user" type="User" required>
+  The user you want to fight.
+</ParamField>
+
+<ParamField path="attack" type="string" required>
+  The attack move to perform. Free-text — any string is accepted.
+</ParamField>
+
+If you target the bot itself, it does not deliver your attack. Instead, the bot fires back with `😡 Hrmm! *punches you*`.
+
+---
+
+## /slap
+
+Slap a server member with a weapon of your choosing. The bot mentions the target and reports the slap.
+
+<ParamField path="user" type="Member" required>
+  The server member you want to slap.
+</ParamField>
+
+<ParamField path="tool" type="string" required>
+  The item to slap them with. Must be one of the three choices below.
+</ParamField>
+
+The `tool` parameter is a Discord choice field with exactly three valid options:
+
+| Choice | Value  |
+| ------ | ------ |
+| Hand   | `Hand` |
+| Fish   | `Fish` |
+| Sock   | `Sock` |
+
+Slapping with a `Hand` produces a slightly different message than slapping with a `Fish` or `Sock`.
+
+---
+
+## /8ball
+
+Ask the magic 8ball a yes/no question and receive an answer. The bot returns a randomly chosen response from a pool of ~25 possibilities, ranging from affirmative (`"It is certain."`, `"Yes - definitely."`) to neutral (`"Reply hazy, try again."`, `"Cannot predict now."`) to negative (`"Don't count on it."`, `"My reply is no."`, `"Very doubtful."`) to humorous (`"Absolutely not, you idiot."`, `"I don't want to answer this question."`). One response is a fully corrupted Zalgo-text string for extra chaos.
+
+<ParamField path="question" type="string" required>
+  The question to ask the 8ball. Any text is accepted.
+</ParamField>
+
+The response is delivered as a Discord embed showing both your question and the 8ball's answer.

@@ -1,0 +1,33 @@
+---
+title: "Villager Bot environment variable configuration reference"
+description: "Configure Villager Bot with environment variables. Set your Discord bot token and understand what each setting controls at runtime."
+---
+
+Villager Bot reads its configuration from a `.env` file at startup using [python-dotenv](https://pypi.org/project/python-dotenv/). You do not need to set system environment variables — placing a `.env` file in the project root is sufficient.
+
+## Required variables
+
+<ParamField path="DISCORD_BOT_TOKEN" type="string" required>
+  The bot token from the Discord Developer Portal. The bot will refuse to start if this is missing.
+</ParamField>
+
+## Minimal .env file
+
+```ini .env
+DISCORD_BOT_TOKEN=your_bot_token_here
+```
+
+<Warning>
+  The bot prints the token to stdout on startup (`print(TOKEN)` at `main.py` line 20). This is a development artifact and should be removed before deploying publicly.
+</Warning>
+
+## Getting a bot token
+
+1. Go to the [Discord Developer Portal](https://discord.com/developers/applications).
+2. Select your application (or create a new one).
+3. Navigate to **Bot** in the left sidebar.
+4. Click **Reset Token** (or **Copy** if the token is already visible) under the **Token** section.
+
+<Note>
+  Villager Bot calls `load_dotenv(override=True)`, which means the `.env` file always takes precedence over any matching variables already present in the system environment.
+</Note>

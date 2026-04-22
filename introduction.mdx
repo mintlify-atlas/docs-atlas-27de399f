@@ -1,0 +1,52 @@
+---
+title: "Villager Bot: Features, commands, and getting started"
+description: "Villager Bot is a multipurpose Discord bot with economy, fun, and moderation features. Learn what it offers and how to get it in your server."
+---
+
+Villager Bot is a free, open-source Discord bot built with `discord.py`. It adds a coin-based economy, social fun commands, and utility tools to any Discord server. All interactions use Discord's modern slash command interface — just type `/` to browse available commands.
+
+## Feature overview
+
+<CardGroup cols={2}>
+  <Card title="Economy System" icon="coins" href="/commands/economy">
+    Earn, spend, and bank coins. Pick a job, work on cooldown, and gamble with dice rolls.
+  </Card>
+  <Card title="Fun Commands" icon="face-laugh" href="/commands/fun">
+    Social entertainment commands: 8ball, coinflip, fight, slap, RNG picker, and more.
+  </Card>
+  <Card title="Utility Tools" icon="wrench" href="/commands/utility">
+    Check bot latency, view server stats, and use convenience commands.
+  </Card>
+  <Card title="Admin Controls" icon="shield-halved" href="/commands/admin">
+    Staff-only tools to manage coin balances and make the bot speak in channels.
+  </Card>
+</CardGroup>
+
+## How it works
+
+Villager Bot runs as a single Python process. When added to a server, it automatically registers all slash commands through Discord's application command API. Economy data (coin balances, jobs) is stored per-user per-server in a local SQLite database, while bank balances are stored globally and carry across all servers.
+
+<Note>
+  Coin wallets are scoped to each server — your balance on one server is separate from another. Bank balances, however, are global and shared across all servers.
+</Note>
+
+## Getting started
+
+<Steps>
+  <Step title="Invite the bot">
+    Add Villager Bot to your Discord server using the invite link shared by the bot owner or from the bot's official Discord server.
+  </Step>
+  <Step title="Use /help">
+    Run `/help` in any channel to see a full list of available commands and what they do.
+  </Step>
+  <Step title="Start with /work">
+    Run `/work <job>` to pick a job and earn your first 5 coins. After that, you can run `/work` every 5 minutes.
+  </Step>
+  <Step title="Explore commands">
+    Browse the [Economy](/commands/economy), [Fun](/commands/fun), and [Utility](/commands/utility) command references to discover everything the bot can do.
+  </Step>
+</Steps>
+
+## Official Discord server
+
+Join the [official Discord server](https://discord.gg/JArnC4Y2Ug) to report issues, ask questions, or chat with the bot's community.

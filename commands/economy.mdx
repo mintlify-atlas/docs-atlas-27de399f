@@ -1,0 +1,132 @@
+---
+title: "Economy Commands: wallets, jobs, banking, and gambling"
+description: "Complete reference for Villager Bot's economy commands. Manage wallets, deposit to bank, work for coins, gamble with dice rolls, and more."
+---
+
+Villager Bot's economy runs on two separate stores: a **per-server wallet** that tracks coins earned and spent inside a specific Discord server, and a **global bank** that is shared across every server the bot is in. Wallet balances exist independently per guild, so working in one server does not affect your balance in another. Your bank balance, however, follows you everywhere. Use `/deposit` to move coins from a server wallet into the global bank for safekeeping.
+
+---
+
+## /balance
+
+Check a user's current wallet and bank balance. Defaults to the caller if no user is provided.
+
+<ParamField path="user" type="Member">
+  The server member whose balance you want to view. Optional — omit to check your own balance.
+</ParamField>
+
+The response embed shows three values: the server wallet balance, the global bank balance, and their combined total.
+
+---
+
+## /deposit
+
+Move coins from your server wallet into the global bank.
+
+<ParamField path="amount" type="integer">
+  The number of coins to deposit. Must be a positive integer and cannot exceed your current wallet balance. Optional — omit to deposit your entire wallet.
+</ParamField>
+
+<Note>
+  If `amount` is omitted, your full wallet balance is deposited. You cannot deposit more than you currently hold in your wallet.
+</Note>
+
+---
+
+## /work
+
+Earn 5 coins by working. A 5-minute cooldown (300 seconds) applies between uses. The cooldown is tracked per user per server in memory and resets if the bot restarts.
+
+<ParamField path="job" type="string">
+  A free-text job title (e.g. `"farmer"`, `"blacksmith"`). Required the first time you use `/work` — this sets your job. On subsequent uses, leave this blank; passing a job when you already have one is rejected.
+</ParamField>
+
+<Note>
+  Your job is locked in after the first successful `/work` call. You cannot change it by passing a different value — the bot will return an error telling you that you already have a job. Use `/resign` first if you want to switch.
+</Note>
+
+On the very first `/work` call for a new user, the bot also creates their economy record with a starting wallet of 10 coins, then adds the 5 coins earned — so the initial balance becomes 15 coins.
+
+---
+
+## /resign
+
+Resign from your current job. This sets your job field to `null` in the database, allowing you to pick a new job the next time you use `/work`. Takes no parameters.
+
+After resigning, `/work` will require you to supply a `job` value again before it will pay out.
+
+---
+
+## /diceroll
+
+Bet coins on a 6-sided dice roll. You pick a side (1–6) and a coin amount. The bot rolls and you either win or lose your bet.
+
+<ParamField path="amount" type="integer" required>
+  The number of coins to wager. Must be a positive integer and cannot exceed your current wallet balance.
+</ParamField>
+
+<ParamField path="number" type="integer" required>
+  The side you are betting on. Must be a whole number from 1 to 6 (inclusive).
+</ParamField>
+
+<Note>
+  If a loss would reduce your wallet to 0 or below, the bot floors it at 1 coin — your wallet never empties completely. If you have no existing economy record, the bot creates one with a starting balance of 10 coins before the bet is resolved.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="How does dice roll probability work?">
+    The outcome is not determined by a real dice roll — it is determined by a weighted random selection before the die face is revealed.
+
+    The bot runs:
+
+    ```python
+    result = random.choice([1, 1, 2])
+    ```
+
+    There are three equally likely slots: two contain `1` (loss) and one contains `2` (win). This gives a **~33% chance of winning** and a **~67% chance of losing**, regardless of which number from 1–6 you pick.
+
+    When you win (`result == 2`), the die face shown is always the number you bet on. When you lose (`result == 1`), the bot picks a random face from the remaining five numbers so the shown result looks plausible.
+
+    In short: the die display is cosmetic. The true odds are 2 losses for every 1 win.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## /addcoins
+
+Add coins directly to a server member's wallet. Admin-only command.
+
+<Warning>
+  This command requires the **Kick Members** permission or bot ownership. Attempting to use it without the required permission returns an ephemeral error and takes no action.
+</Warning>
+
+<ParamField path="user" type="Member" required>
+  The server member whose wallet should receive coins.
+</ParamField>
+
+<ParamField path="amount" type="integer" required>
+  The number of coins to add. Must be a positive integer (1 or more).
+</ParamField>
+
+If the target user has no existing economy record in the current server, one is created with a starting balance of 10 coins plus the specified amount.
+
+---
+
+## /removecoins
+
+Remove coins from a server member's wallet. Admin-only command.
+
+<Warning>
+  This command requires the **Kick Members** permission or bot ownership. Attempting to use it without the required permission returns an ephemeral error and takes no action.
+</Warning>
+
+<ParamField path="user" type="Member" required>
+  The server member whose wallet should be reduced.
+</ParamField>
+
+<ParamField path="amount" type="integer" required>
+  The number of coins to remove. Must be a positive integer (1 or more).
+</ParamField>
+
+The resulting wallet balance is floored at **1 coin** — `max(1, current_balance - amount)` — so a wallet can never be emptied by this command. If the target user is not yet in the database, the bot creates a record with the default starting wallet of 10 coins and prompts you to run the command again.

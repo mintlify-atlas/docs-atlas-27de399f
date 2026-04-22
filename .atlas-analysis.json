@@ -1,0 +1,60 @@
+{
+  "projectType": "general",
+  "projectName": "Villager Bot",
+  "projectDescription": "A multipurpose Discord bot built with discord.py, featuring an economy system with coins and banking, fun social commands, and moderation utilities.",
+  "theme": "almond",
+  "primaryColor": "#5c64f4",
+  "lightColor": "#acb4fc",
+  "darkColor": "#ffffff",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "setup"]
+      },
+      {
+        "group": "Commands",
+        "pages": [
+          "commands/economy",
+          "commands/fun",
+          "commands/utility",
+          "commands/admin"
+        ]
+      },
+      {
+        "group": "Configuration",
+        "pages": ["configuration/environment", "configuration/database"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Economy system with per-server coin wallets and a global bank",
+    "Job system — pick a job, work every 5 minutes to earn coins",
+    "Dice-roll gambling with a weighted ~33% win chance",
+    "Fun social commands: 8ball, coinflip, RNG, fight, slap, and more",
+    "Bank deposit system with global cross-server bank balances",
+    "Admin tools to add/remove coins and make the bot speak",
+    "Server info embed with owner, member count, and creation date",
+    "DM logging with automatic log rotation every ~6 months"
+  ],
+  "publicApiSurface": [
+    "/help",
+    "/balance [user]",
+    "/deposit [amount]",
+    "/work [job]",
+    "/resign",
+    "/diceroll <amount> <number>",
+    "/addcoins <user> <amount>",
+    "/removecoins <user> <amount>",
+    "/hello",
+    "/ping",
+    "/rng <start> <end>",
+    "/choice <choice1> <choice2> [choice3-5]",
+    "/fight <user> <attack>",
+    "/slap <user> <tool>",
+    "/8ball <question>",
+    "/coinflip",
+    "/serverinfo",
+    "/speak <message> [channel]"
+  ]
+}
